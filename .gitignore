@@ -1,0 +1,9 @@
+*.exe
+*.pdb
+*.elf
+*.kicad_prl
+*.lck
+*-backups/
+__pycache__/
+recordings/
+.venv/

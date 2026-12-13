@@ -1,0 +1,19 @@
+Ref,Value,Footprint,Nets in pin order
+J1,Header,Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical,IN0 IN1 IN2 IN3 IN4 IN5 IN6 IN7 GND
+J2,Header,Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical,PA0 PA1 PA2 PA3 PA4 PA5 PA6 PA7 GND
+R1,1k,Resistor_SMD:R_0603_1608Metric,IN0 PA0
+R9,100k,Resistor_SMD:R_0603_1608Metric,PA0 GND
+R2,1k,Resistor_SMD:R_0603_1608Metric,IN1 PA1
+R10,100k,Resistor_SMD:R_0603_1608Metric,PA1 GND
+R3,1k,Resistor_SMD:R_0603_1608Metric,IN2 PA2
+R11,100k,Resistor_SMD:R_0603_1608Metric,PA2 GND
+R4,1k,Resistor_SMD:R_0603_1608Metric,IN3 PA3
+R12,100k,Resistor_SMD:R_0603_1608Metric,PA3 GND
+R5,1k,Resistor_SMD:R_0603_1608Metric,IN4 PA4
+R13,100k,Resistor_SMD:R_0603_1608Metric,PA4 GND
+R6,1k,Resistor_SMD:R_0603_1608Metric,IN5 PA5
+R14,100k,Resistor_SMD:R_0603_1608Metric,PA5 GND
+R7,1k,Resistor_SMD:R_0603_1608Metric,IN6 PA6
+R15,100k,Resistor_SMD:R_0603_1608Metric,PA6 GND
+R8,1k,Resistor_SMD:R_0603_1608Metric,IN7 PA7
+R16,100k,Resistor_SMD:R_0603_1608Metric,PA7 GND

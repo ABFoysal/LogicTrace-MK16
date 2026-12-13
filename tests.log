@@ -1,0 +1,19 @@
+CRC-16/CCITT-FALSE check vector passed
+test_corrupt (test_analyzer.Analyzer.test_corrupt) ... ok
+test_dma_error (test_analyzer.Analyzer.test_dma_error) ... ok
+test_framing (test_analyzer.Analyzer.test_framing) ... ok
+test_i2c (test_analyzer.Analyzer.test_i2c) ... ok
+test_idle (test_analyzer.Analyzer.test_idle) ... ok
+test_nack (test_analyzer.Analyzer.test_nack) ... ok
+test_packet (test_analyzer.Analyzer.test_packet) ... ok
+test_pwm (test_analyzer.Analyzer.test_pwm) ... ok
+test_short (test_analyzer.Analyzer.test_short) ... ok
+test_spi (test_analyzer.Analyzer.test_spi) ... ok
+test_timeout (test_analyzer.Analyzer.test_timeout) ... ok
+test_uart (test_analyzer.Analyzer.test_uart) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.008s
+
+OK
+PASS C to Python L1 ring rotation, CRC and timeout

@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "Core")(type "KiCad")(uri "${KIPRJMOD}/Core.kicad_sym")(options "")(descr "LogicTrace-MK16 symbols")))
