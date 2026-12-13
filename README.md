@@ -66,3 +66,11 @@ Two copper layers, 1.6 mm FR-4, proposed 1 oz copper, top assembly, 2.54 mm vert
 The KiCad files are editable directly. To regenerate the original design in a disposable copy, run board.py inside hardware with KiCad's bundled Python and Windows footprint library. This overwrites board, schematic and BOM. Repeat ERC, DRC with schematic parity and manufacturing exports after changes.
 
 Reference for the peripheral registers and DMA assignments is ST [RM0008](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf).
+
+### Captures starting mid-byte
+
+If chip select is already low at the first sample, the SPI decoder marks a partial start. It waits until select goes high and a new transaction begins before interpreting bytes. This prevents arbitrary byte alignment in the first transaction. The regression test joins a cropped transaction to a complete one and expects only the two bytes in the latter.
+
+## Source checks
+
+Install Python 3.12 or later and a host GCC toolchain or Zig 0.14.1. Install dependencies with `python -m pip install -r requirements.txt`. Run `python verify.py` in this directory. The [GitHub workflow](.github/workflows/checks.yml) runs the same host checks. Hardware verification is separate.

@@ -1,7 +1,8 @@
+import sys
 import subprocess
 from pathlib import Path
 from analyzer import parse,N
-data=bytes.fromhex(subprocess.check_output([str(Path('wire.exe').resolve())],text=True))
+data=bytes.fromhex(subprocess.check_output([sys.argv[1] if len(sys.argv)>1 else str(Path('wire.exe').resolve())],text=True))
 ring=bytes(i%197 for i in range(N))
 assert parse(data[:-10])==(ring[8150:]+ring[:8150],b't')
 try:parse(data[-10:])

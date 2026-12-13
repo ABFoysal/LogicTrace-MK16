@@ -6,6 +6,10 @@ class Analyzer(unittest.TestCase):
         self.assertEqual([v for i,b,v in uart(self.data)],['0x4F','0x4B'])
     def test_spi(self):
         self.assertEqual([v for i,b,v in spi(self.data)],['0xA5','0x3C'])
+    def test_spi_mid_frame(self):
+        clipped=self.data[3800:]+self.data[3699:4511]
+        values=[v for i,b,v in spi(clipped)]
+        self.assertEqual(values,['partial start','0xA5','0x3C'])
     def test_i2c(self):
         self.assertEqual([v for i,b,v in i2c(self.data)],['START','0x90 ACK','0x2D ACK','STOP'])
     def test_pwm(self):self.assertEqual(pulse(self.data),(1000,35))

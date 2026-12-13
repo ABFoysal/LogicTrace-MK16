@@ -39,12 +39,16 @@ def uart(samples,baud=9600):
 def spi(samples):
     # Mode 0, sample MOSI on rising SCK while chip select is low.
     bits=value=0
+    # If capture begins mid-transaction there is no reliable byte boundary.
+    aligned=bool(samples and samples[0]&8)
+    if samples and not aligned:yield 0,'SPI','partial start'
     for i in range(1,len(samples)):
         a,b=samples[i-1:i+1]
         if b&8:
+            aligned=True
             if bits:yield i,'SPI','partial byte'
             bits=value=0
-        elif not a&2 and b&2:
+        elif aligned and not a&2 and b&2:
             value=value*2+((b>>2)&1)
             bits+=1
             if bits==8:
