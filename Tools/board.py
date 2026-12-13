@@ -73,8 +73,8 @@ z.Outline().NewOutline()
 for x,y in [(.5,.5),(W-.5,.5),(W-.5,H-.5),(.5,H-.5)]:z.Outline().Append(point(x,y))
 B.Add(z)
 p.ZONE_FILLER(B).Fill(B.Zones())
-p.SaveBoard(title+'.kicad_pcb',B)
-with open('bom.csv','w',newline='') as f:
+p.SaveBoard('KiCad/'+title+'.kicad_pcb',B)
+with open('Hardware/bom.csv','w',newline='') as f:
     writer=csv.writer(f);writer.writerow(['Ref','Value','Footprint','Nets in pin order'])
     for r,v,fp,n in parts:writer.writerow([r,v,fp,' '.join(n)])
 import schematic

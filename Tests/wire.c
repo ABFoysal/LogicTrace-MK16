@@ -1,5 +1,5 @@
 #include "transmit.h"
-#include "../firmware/packet.h"
+#include "../Firmware/packet.h"
 int main(void){
     static uint8_t buf[N];
     for(unsigned i=0;i<N;i++)buf[i]=i%197;

@@ -131,7 +131,7 @@ def main():
     ap.add_argument('--out',type=Path)
     args=ap.parse_args()
     if args.baud<=0 or args.baud>FS/8:ap.error('Invalid UART baud')
-    base=args.out or Path('demo' if args.demo else 'recordings/capture')
+    base=args.out or Path('Results/demo' if args.demo else 'recordings/capture')
     base.parent.mkdir(exist_ok=True,parents=True)
     if not args.demo and any(base.with_suffix(s).exists() for s in ['.bin','.csv','.vcd','.png']):
         ap.error('Choose an unused output name')

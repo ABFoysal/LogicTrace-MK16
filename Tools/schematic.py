@@ -3,7 +3,7 @@ def uid(s):return str(uuid.uuid5(uuid.NAMESPACE_DNS,'LogicTrace-MK16.'+s))
 root=uid('root')
 lib=[];items=[]
 font='(effects (font (size 1.15 1.15)))'
-with open('bom.csv') as f: rows=list(csv.reader(f))[1:]
+with open('Hardware/bom.csv') as f: rows=list(csv.reader(f))[1:]
 for j,(ref,value,fp,data) in enumerate(rows):
     nets=data.split()
     names=nets[:]
@@ -35,8 +35,8 @@ for j,(ref,value,fp,data) in enumerate(rows):
     (property "Footprint" "{fp}" (at {x} {y} 0)(effects(font(size 1 1)) hide))
     {''.join(ids)}
     (instances(project "LogicTrace-MK16"(path "/{root}"(reference "{ref}")(unit 1)))))''')
-open('LogicTrace-MK16.kicad_sch','w').write(f'''(kicad_sch(version 20231120)(generator "eeschema")(uuid "{root}")(paper "A3")
+open('KiCad/LogicTrace-MK16.kicad_sch','w').write(f'''(kicad_sch(version 20231120)(generator "eeschema")(uuid "{root}")(paper "A3")
 (title_block(title "LogicTrace-MK16")(rev "A")(company "Abul Bashar Foysal"))
 (lib_symbols {''.join(lib)}){''.join(items)}
 (sheet_instances(path "/"(page "1"))))''')
-open('Core.kicad_sym','w').write('(kicad_symbol_lib (version 20231120)(generator "kicad_symbol_editor")'+''.join(lib).replace('"Core:', '"')+')')
+open('KiCad/Core.kicad_sym','w').write('(kicad_symbol_lib (version 20231120)(generator "kicad_symbol_editor")'+''.join(lib).replace('"Core:', '"')+')')

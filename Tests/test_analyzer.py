@@ -1,5 +1,5 @@
 import unittest
-from analyzer import *
+from Tools.analyzer import *
 class Analyzer(unittest.TestCase):
     data=fixture()
     def test_uart(self):
