@@ -1,44 +1,50 @@
-# LogicTrace-MK16 · Eight-channel logic capture
+# LogicTrace-MK16 · Eight-channel digital acquisition
 
-LogicTrace records short digital transactions and exports the sampled waveform for inspection in GTKWave.
+A passive adapter connects eight digital lines to a timer-driven capture buffer. The host decodes UART, SPI and I²C and exports waveforms for inspection.
 
-## Hardware and software
+**KiCad 10 · STM32F103 · GTKWave**
 
-STM32F103C8T6, passive probe adapter, KiCad 10, Arm GNU tools, Python and a 3.3 V UART adapter.
+![KiCad render of the unbuilt probe adapter. The input pins share a common ground.](Images/board.png)
 
-## Working principle
-
-TIM2 requests a DMA sample every 2 µs. An 8,192-byte circular buffer holds 16.384 ms at the nominal 500 kS/s rate. The firmware stops acquisition before sending the frame.
-
-## System design
-
-D0–D7 map to PA0–PA7. Connect a common ground and use 3.3 V logic only. The adapter has no level shifting or isolation. See [probe wiring and triggering](Hardware/operation.md).
+*KiCad render of the unbuilt probe adapter. The input pins share a common ground.*
 
 ## Results
 
-Synthetic decoding recovers UART text OK, SPI bytes A5 and 3C, I²C bytes 90 and 2D with ACKs, and a 1 kHz PWM signal at 35% duty.
+Synthetic tests recover UART characters OK, SPI bytes A5 and 3C, I²C bytes 90 and 2D with acknowledgements, and a 1 kHz PWM waveform at 35% duty. The SPI decoder discards partial transactions at the start of a capture.
 
-![Synthetic digital waveforms with decoded transactions](Results/demo.png)
+![One of eight identical input paths. J1 connects to the signal and J2 to the STM32.](Images/front-end.svg)
 
-## Project files
+*One of eight identical input paths. J1 connects to the signal and J2 to the STM32.*
+
+![Synthetic digital signals and decoded events. The time scale uses the nominal sampling rate.](Results/demo.png)
+
+*Synthetic digital signals and decoded events. The time scale uses the nominal sampling rate.*
+
+## Key specifications
+
+| Parameter | Design basis |
+|---|---|
+| Interface | 36 × 34 mm adapter, 3.3 V logic only |
+| Inputs | D0–D7 to PA0–PA7, 1 kΩ series and 100 kΩ pull-down |
+| Acquisition | 500 kS/s nominal, 2 µs sample interval |
+| Buffer | 8,192 bytes, 16.384 ms per capture |
+
+## Working principle
+
+TIM2 triggers DMA reads from GPIOA. Each byte stores eight simultaneous logic levels. The circular buffer retains pre-trigger data. A falling edge on D0 starts the final capture interval. UART readout begins after acquisition stops.
+
+At ten samples per cycle, a first test clock is 50 kHz or slower. A 1 MHz clock cannot be resolved. For a 1 kHz waveform one sample shifts the duty estimate by 0.2 percentage points. With an assumed 50 pF probe load, the 1 kΩ input gives about 50 ns RC. Verify rise time with the probes attached and compare frequency with a counter. See the [bench plan](Hardware/operation.md).
+
+## Engineering files
 
 [Board render](Images/board.png) · [KiCad](KiCad/LogicTrace-MK16.kicad_pro) · [Schematic](Hardware/LogicTrace-MK16.svg) · [BOM](Hardware/bom.csv) · [Fabrication](Fabrication/) · [Firmware](Firmware/) · [VCD](Results/demo.vcd) · [Events](Results/demo.csv) · [Host test log](Results/tests.log)
 
-## How to run
+[Editable schematic](KiCad/LogicTrace-MK16.kicad_sch) · [PCB layout](KiCad/LogicTrace-MK16.kicad_pcb)
 
-Host tests use Python 3.12 and GCC or Zig 0.14.1. The demo regenerates the synthetic example in Results.
+[Build configuration](Firmware/build.ps1) · [Host tests](Tests/) · [Decoder](Tools/analyzer.py)
 
-```powershell
-python -m pip install -r requirements.txt
-python Tools/analyzer.py --demo
-python Tests/verify.py
-./Firmware/build.ps1
-```
+[Reproduction instructions](Docs/reproduce.md) · [Automated checks](.github/workflows/checks.yml)
 
-Use PowerShell 7 and Arm GNU GCC. Open the VCD in GTKWave. For a first bench check, use a known slow signal such as 1 kHz PWM.
+## Verification and limitations
 
-## Validation status and limitations
-
-Host tests cover packet integrity, incomplete SPI transactions and protocol decoding. KiCad checks cover connectivity. DMA throughput and clock accuracy are unmeasured. The nominal sample rate cannot resolve a 1 MHz SPI clock.
-
-[Automated checks](.github/workflows/checks.yml) · [Tests](Tests/)
+The ARM build, KiCad checks and 13 Python tests passed. There is no isolation, level shifting or active overvoltage protection. Trigger latency, clock accuracy and sustained DMA throughput have no physical measurements.

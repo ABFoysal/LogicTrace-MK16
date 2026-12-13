@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 326" width="1100" height="326" font-family="Segoe UI,Arial,sans-serif"><rect width="1100" height="326" fill="#f4f8fa"/>
+<text x="38" y="40" font-size="24" fill="#0b6665" text-anchor="start">LogicTrace   /   One input channel</text>
+<path d="M82 140H996 M634 140V281" stroke="#126965" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<rect x="320" y="130" width="90" height="20" rx="4" fill="white" stroke="#126965" stroke-width="2"/>
+<text x="365" y="118" font-size="20" fill="#14354b" text-anchor="middle">1 kΩ series</text>
+<rect x="624" y="183" width="20" height="56" rx="4" fill="white" stroke="#126965" stroke-width="2"/>
+<text x="656" y="217" font-size="19" fill="#14354b" text-anchor="start">100 kΩ</text>
+<circle cx="634" cy="140" r="5" fill="#126965"/>
+<path d="M619 281h30m-24 6h18m-13 6h8" stroke="#126965" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="82" y="118" font-size="22" fill="#14354b" text-anchor="middle">D0</text>
+<text x="980" y="118" font-size="22" fill="#14354b" text-anchor="middle">PA0</text>
+<text x="78" y="224" font-size="21" fill="#14354b" text-anchor="start">Shared ground   ·   3.3 V logic only</text>
+<text x="78" y="257" font-size="20" fill="#14354b" text-anchor="start">Repeat for D1–D7 and PA1–PA7.</text>
+</svg>
